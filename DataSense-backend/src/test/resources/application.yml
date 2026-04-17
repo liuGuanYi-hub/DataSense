@@ -1,0 +1,13 @@
+# Test profile - disable datasource auto-config since we don't need DB in unit tests
+spring:
+  application:
+    name: DataSense-backend-test
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:7b

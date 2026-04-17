@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: DataSense-backend
+  jackson:
+    default-property-inclusion: non_null
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:7b
+          temperature: 0.3
+  datasource:
+    url: jdbc:mysql://localhost:3306/datasense?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: 8080
