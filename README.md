@@ -1,0 +1,89 @@
+📊 DataSense: 对话式 BI 数据分析引擎
+DataSense 是一款基于本地大模型驱动的智能数据分析平台。它通过 NL2SQL (Natural Language to SQL) 技术，允许非技术人员直接使用自然语言与数据库“对话”，自动生成查询逻辑、执行数据提取并即时渲染可视化图表。
+
+核心理念：将数据分析的门槛降至零，同时通过本地化部署确保企业核心数据资产的绝对安全。
+<img width="1206" height="1190" alt="42d58480f4f605523bba2943034001bf" src="https://github.com/user-attachments/assets/2167647c-9e41-461f-bb63-23848eb95035" />
+<img width="1339" height="1115" alt="1444029c29f4fd97c51f25c62b1ec716" src="https://github.com/user-attachments/assets/19b7cf52-7aaa-4f11-8f77-178938368d93" />
+
+✨ 核心特性
+🧠 智能 NL2SQL 引擎：基于本地部署的 Qwen2.5-7B 大模型，深度优化提示词工程 (Prompt Engineering)，实现高准确率的自然语言转 SQL 逻辑。
+
+🛡️ 企业级安全沙箱：内置核心组件 SqlValidator，采用严格的语义分析拦截非 SELECT 操作，杜绝 DROP, DELETE, UPDATE 等非法风险指令。
+
+🔗 Spring AI 原生集成：全面拥抱 Spring AI 生态，利用 ChatClient 和 PromptTemplate 实现高效的大模型编排。
+
+📊 动态可视化：前端根据后端返回的结构化数据，通过 ECharts 动态挂载并渲染柱状图、折线图、饼图，实现数据即时洞察。
+
+🔒 零数据外泄：配合 Ollama 实现模型本地化运行，所有数据处理均在本地局域网内完成。
+
+🏗️ 技术架构
+后端 (DataSense-Backend)
+框架: Spring Boot 3.4 (Java 21)
+
+AI 层: Spring AI Ollama
+
+持久层: MyBatis-Plus / JDBC
+
+数据库: MySQL 8.0
+
+工具类: 正则表达式提取器 (SqlExtractor)、提示词构建器 (PromptBuilder)
+
+前端 (DataSense-Frontend)
+框架: React 18 + Vite
+
+语言: TypeScript
+
+样式: Tailwind CSS V4
+
+图表: Apache ECharts
+
+交互: Framer Motion 动效库
+
+🚀 快速开始
+1. 准备本地 AI 环境
+确保已安装 Ollama 并拉取模型：
+
+Bash
+ollama run qwen2.5:7b
+2. 后端配置
+在 src/main/resources/application.yml 中配置你的数据库和模型地址：
+
+YAML
+spring:
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen2.5:7b
+  datasource:
+    url: jdbc:mysql://localhost:3306/datasense
+    username: YOUR_USERNAME
+    password: YOUR_PASSWORD
+3. 前端启动
+Bash
+cd datasense-frontend
+npm install
+npm run dev
+🛠️ 核心逻辑解析
+项目通过以下步骤完成一次完整的数据对话：
+
+Context Injection: SchemaContextProvider 动态读取 MySQL 元数据（DDL），将其作为上下文注入 Prompt。
+
+AI Reasoning: Qwen2.5 根据用户问题和表结构生成标准 SQL。
+
+Sanity Check: SqlValidator 对生成的 SQL 进行白名单校验。
+
+Data Insight: 获取数据后，AI 再次进行二次总结，提取核心结论。
+
+📸 项目预览
+(此处建议上传几张你运行成功的截图，例如：)
+
+聊天界面截图
+
+生成的图表显示效果
+
+后台 SQL 拦截的日志输出
+
+👨‍💻 作者
+转折点 - GitHub
+主攻方向：Java 后端开发 / AI 工程化落地
