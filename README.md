@@ -87,3 +87,10 @@ Data Insight: 获取数据后，AI 再次进行二次总结，提取核心结论
 👨‍💻 作者
 转折点 - GitHub
 主攻方向：Java 后端开发 / AI 工程化落地
+
+## 动态系统架构图
+
+![DataSense 动态系统架构图](docs/architecture/dynamic-archify-architecture.svg)
+
+- [打开交互式动态架构图](docs/architecture/dynamic-archify-architecture.html)
+- [查看架构源数据](docs/architecture/dynamic-archify-architecture.json)

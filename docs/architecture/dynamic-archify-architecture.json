@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "DataSense",
+    "subtitle": "Local-model conversational BI and NL2SQL",
+    "output": "dynamic-archify-architecture.html"
+  },
+  "components": [
+    {
+      "id": "analyst",
+      "type": "external",
+      "label": "Analyst",
+      "sublabel": "Natural language",
+      "pos": [
+        30,
+        250
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "frontend",
+      "type": "frontend",
+      "label": "React UI",
+      "sublabel": "Vite + ECharts",
+      "pos": [
+        240,
+        250
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Spring API",
+      "sublabel": "ChatClient + services",
+      "pos": [
+        470,
+        250
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "validator",
+      "type": "security",
+      "label": "SQL Validator",
+      "sublabel": "SELECT allow-list",
+      "pos": [
+        470,
+        100
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "ollama",
+      "type": "cloud",
+      "label": "Ollama",
+      "sublabel": "Qwen2.5-7B local",
+      "pos": [
+        700,
+        100
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "database",
+      "label": "MySQL 8",
+      "sublabel": "Schema + data",
+      "pos": [
+        700,
+        350
+      ],
+      "size": [
+        160,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "DataSense application",
+      "wraps": [
+        "frontend",
+        "api",
+        "validator"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Local AI and data boundary",
+      "wraps": [
+        "validator",
+        "ollama",
+        "mysql"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "analyst",
+      "to": "frontend",
+      "label": "question",
+      "variant": "emphasis"
+    },
+    {
+      "from": "frontend",
+      "to": "api",
+      "label": "query",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "validator",
+      "label": "SQL",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "route": "orthogonal-v"
+    },
+    {
+      "from": "validator",
+      "to": "mysql",
+      "label": "safe read",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "top",
+      "route": "orthogonal-h"
+    },
+    {
+      "from": "api",
+      "to": "ollama",
+      "label": "prompt",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "api",
+      "to": "mysql",
+      "label": "metadata",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "orthogonal-v"
+    }
+  ],
+  "cards": []
+}
