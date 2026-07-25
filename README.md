@@ -90,7 +90,7 @@ Data Insight: 获取数据后，AI 再次进行二次总结，提取核心结论
 
 ## 动态系统架构图
 
-![DataSense 动态系统架构图](docs/architecture/dynamic-archify-architecture.svg)
+![DataSense 动态系统架构图](docs/architecture/dynamic-archify-architecture.gif)
 
 - [打开交互式动态架构图](docs/architecture/dynamic-archify-architecture.html)
 - [查看架构源数据](docs/architecture/dynamic-archify-architecture.json)
