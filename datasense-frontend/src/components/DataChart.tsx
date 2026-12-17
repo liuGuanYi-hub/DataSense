@@ -8,12 +8,13 @@ interface DataChartProps {
   data: Record<string, unknown>[]
 }
 
+const AQUA_PALETTE = ['#18b5c8', '#14a68e', '#3b82f6', '#e5a93b', '#7c6ee6', '#ec78be']
+
 export default function DataChart({ chartType, data }: DataChartProps) {
   const option = useMemo(() => {
     if (!data || data.length === 0) return null
 
     const keys = Object.keys(data[0])
-    // 假设第一列为类别/X轴，第二列为数值/Y轴
     const categoryKey = keys[0]
     const valueKey = keys.length > 1 ? keys[1] : keys[0]
 
@@ -22,14 +23,20 @@ export default function DataChart({ chartType, data }: DataChartProps) {
 
     const baseOption: Record<string, unknown> = {
       backgroundColor: 'transparent',
+      animation: false,
       tooltip: {
         trigger: chartType === 'pie' ? 'item' : 'axis',
-        backgroundColor: 'rgba(17, 24, 39, 0.95)',
-        borderColor: '#1e293b',
-        textStyle: { color: '#e2e8f0', fontSize: 13 },
+        backgroundColor: '#ffffff',
+        borderColor: '#d3f3f7',
+        borderWidth: 1,
+        textStyle: { color: '#151c22', fontSize: 12 },
+        extraCssText: 'box-shadow: 0 10px 26px -12px rgba(15,40,56,0.22); border-radius: 12px;',
       },
       grid: {
-        left: '3%', right: '4%', bottom: '3%', top: '12%',
+        left: '3%',
+        right: '4%',
+        bottom: '4%',
+        top: '12%',
         containLabel: true,
       },
     }
@@ -37,60 +44,74 @@ export default function DataChart({ chartType, data }: DataChartProps) {
     if (chartType === 'pie') {
       return {
         ...baseOption,
-        series: [{
-          type: 'pie',
-          radius: ['40%', '70%'],
-          avoidLabelOverlap: true,
-          itemStyle: {
-            borderRadius: 8,
-            borderColor: '#111827',
-            borderWidth: 2,
+        color: AQUA_PALETTE,
+        series: [
+          {
+            type: 'pie',
+            radius: ['42%', '72%'],
+            avoidLabelOverlap: true,
+            itemStyle: {
+              borderRadius: 8,
+              borderColor: '#ffffff',
+              borderWidth: 2.5,
+            },
+            label: {
+              color: '#4b5a66',
+              fontSize: 12,
+              fontWeight: 500,
+            },
+            data: data.map(row => ({
+              name: String(row[categoryKey]),
+              value: Number(row[valueKey]) || 0,
+            })),
           },
-          label: {
-            color: '#94a3b8',
-            fontSize: 12,
-          },
-          data: data.map(row => ({
-            name: String(row[categoryKey]),
-            value: Number(row[valueKey]) || 0,
-          })),
-        }],
+        ],
       }
     }
 
-    // bar 或 line
     return {
       ...baseOption,
       xAxis: {
         type: 'category',
         data: categories,
-        axisLabel: { color: '#94a3b8', fontSize: 11 },
-        axisLine: { lineStyle: { color: '#1e293b' } },
+        boundaryGap: chartType === 'bar',
+        axisLabel: { color: '#4b5a66', fontSize: 11 },
+        axisLine: { lineStyle: { color: 'rgba(21,28,34,0.12)' } },
+        axisTick: { show: false },
       },
       yAxis: {
         type: 'value',
-        axisLabel: { color: '#94a3b8', fontSize: 11 },
-        splitLine: { lineStyle: { color: '#1e293b', type: 'dashed' } },
+        axisLabel: { color: '#8494a1', fontSize: 11 },
+        splitLine: { lineStyle: { color: '#edf2f5', type: 'dashed' } },
       },
-      series: [{
-        type: chartType,
-        data: values,
-        smooth: chartType === 'line',
-        areaStyle: chartType === 'line' ? {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(99, 102, 241, 0.3)' },
-            { offset: 1, color: 'rgba(99, 102, 241, 0.02)' },
-          ]),
-        } : undefined,
-        itemStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#6366f1' },
-            { offset: 1, color: '#8b5cf6' },
-          ]),
-          borderRadius: chartType === 'bar' ? [6, 6, 0, 0] : undefined,
+      series: [
+        {
+          type: chartType,
+          data: values,
+          smooth: chartType === 'line',
+          symbolSize: chartType === 'line' ? 7 : undefined,
+          areaStyle:
+            chartType === 'line'
+              ? {
+                  color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: 'rgba(34, 184, 207, 0.34)' },
+                    { offset: 1, color: 'rgba(34, 184, 207, 0.01)' },
+                  ]),
+                }
+              : undefined,
+          itemStyle: {
+            color:
+              chartType === 'line'
+                ? '#18b5c8'
+                : new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: '#22b8cf' },
+                    { offset: 1, color: '#0f97a8' },
+                  ]),
+            borderRadius: chartType === 'bar' ? [8, 8, 2, 2] : undefined,
+          },
+          lineStyle: chartType === 'line' ? { width: 2.8, color: '#18b5c8' } : undefined,
         },
-        lineStyle: chartType === 'line' ? { width: 2.5, color: '#6366f1' } : undefined,
-      }],
+      ],
     }
   }, [chartType, data])
 
@@ -100,9 +121,8 @@ export default function DataChart({ chartType, data }: DataChartProps) {
     <div className="data-chart" data-testid="data-chart">
       <ReactECharts
         option={option}
-        style={{ height: '280px', width: '100%' }}
+        style={{ height: '270px', width: '100%' }}
         opts={{ renderer: 'canvas' }}
-        theme="dark"
       />
     </div>
   )

@@ -1,0 +1,294 @@
+/* ScreenBench Studio · fintech (冰青数据 / Aqua Fintech) Design System + Free Micro-Motions */
+:root {
+  --fn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fn-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --fn-bg: #f3f7f9;
+  --fn-surface: #ffffff;
+  --fn-surface-2: #edf4f7;
+  --fn-inset: #f5f9fb;
+
+  --fn-ink: #151c22;
+  --fn-ink-2: #4b5a66;
+  --fn-muted: #8494a1;
+  --fn-line: rgba(21, 28, 34, 0.08);
+  --fn-line-strong: rgba(21, 28, 34, 0.14);
+
+  --fn-accent: #18b5c8;
+  --fn-accent-2: #22b8cf;
+  --fn-accent-soft: #e3f8fb;
+  --fn-accent-text: #0f97a8;
+
+  --fn-up: #e5484d;
+  --fn-down: #14a68e;
+
+  --fn-shadow: 0 10px 28px -14px rgba(15, 40, 56, 0.14);
+  --fn-shadow-sm: 0 2px 10px -4px rgba(15, 40, 56, 0.08);
+  --fn-shadow-dark: 0 16px 34px -16px rgba(17, 23, 29, 0.48);
+
+  --fn-font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --fn-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+/* Signature Aqua Fintech Top Mist Canvas */
+.fn-canvas {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #d3f3f7 0%, #ebf7f9 18%, #f3f7f9 38%, #f3f7f9 100%);
+  color: var(--fn-ink);
+  font-family: var(--fn-font);
+}
+
+/* Signature Dark Console Hero Card + Diagonal Specular Sheen */
+.fn-dark-console {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1b242c 0%, #11171d 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  box-shadow: var(--fn-shadow-dark);
+}
+
+.fn-dark-console::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 46%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  pointer-events: none;
+  animation: fnCardSheen 3.6s ease-in-out infinite;
+}
+
+@keyframes fnCardSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  46%, 100% {
+    transform: translateX(270%) skewX(-22deg);
+  }
+}
+
+.fn-sub-entry {
+  background: #ffffff;
+  color: var(--fn-ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fn-sub-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.fn-panel {
+  background: var(--fn-surface);
+  border: 1px solid rgba(21, 28, 34, 0.055);
+  border-radius: 18px;
+  box-shadow: var(--fn-shadow);
+}
+
+.fn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--fn-accent-soft);
+  color: var(--fn-accent-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fn-up {
+  color: var(--fn-up);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fn-dn {
+  color: var(--fn-down);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fn-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── ScreenBench Free Micro-Motion 1: TextReveal ── */
+.fn-trv {
+  display: inline-flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.fn-trv span {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform 0.45s var(--fn-spring), opacity 0.25s ease;
+}
+
+.fn-trv.is-in span {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ── ScreenBench Free Micro-Motion 2: AiThoughtPill ── */
+.fn-atp {
+  position: relative;
+  display: inline-flex;
+  padding: 1.5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(21, 28, 34, 0.12);
+}
+
+.fn-atp::before {
+  content: "";
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(from 0deg, transparent 0 245deg, rgba(34, 184, 207, 0.95) 315deg, transparent 360deg);
+  animation: fnAtpSpin 2.6s linear infinite;
+}
+
+@keyframes fnAtpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fn-atp-in {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #151c22;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fn-atp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22b8cf;
+  box-shadow: 0 0 10px #22b8cf;
+  animation: fnAtpPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes fnAtpPulse {
+  0%, 100% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.fn-atp-vp {
+  height: 16px;
+  overflow: hidden;
+}
+
+.fn-atp-tr {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.52s var(--fn-spring);
+}
+
+.fn-atp-tr span {
+  height: 16px;
+  line-height: 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── ScreenBench Free Micro-Motion 3: CopyButton ── */
+.fn-cp {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(21, 28, 34, 0.12);
+  color: var(--fn-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s var(--fn-ease), transform 0.34s var(--fn-spring), border-color 0.2s;
+}
+
+.fn-cp:hover {
+  background-color: var(--fn-surface-2);
+}
+
+.fn-cp.is-ok,
+.fn-cp.is-ok:hover {
+  background-color: var(--fn-accent-soft);
+  color: var(--fn-accent-text);
+  border-color: #4ccad8;
+  transform: scale(1.04);
+}
+
+.fn-cp:active {
+  transform: scale(0.93);
+}
+
+/* ── ScreenBench Free Micro-Motion 4: SixDotOrbit ── */
+.fn-sdo {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  animation: fnSdoSpin 1.2s linear infinite;
+}
+
+.fn-sdo i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--fn-accent);
+  transform: rotate(calc(var(--i) * 38deg)) translateY(-10px) scale(calc(1 - var(--i) * 0.12));
+  opacity: calc(1 - var(--i) * 0.15);
+}
+
+@keyframes fnSdoSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-dark-console::after,
+  .fn-atp::before,
+  .fn-atp-dot,
+  .fn-sdo {
+    animation: none !important;
+  }
+  .fn-trv span {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

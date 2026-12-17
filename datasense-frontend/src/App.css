@@ -1,34 +1,28 @@
 /* ========================================
-   DataSense — App 主布局
+   DataSense — Aqua Fintech 主布局
    ======================================== */
 
-/* --------- 整体布局 --------- */
 .app {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  max-width: 900px;
+  height: 100vh;
+  max-width: 1080px;
   margin: 0 auto;
   position: relative;
 }
 
-/* --------- 顶部导航栏 --------- */
+/* --------- 顶部冰青磨砂导航栏 --------- */
 .app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   padding: 12px 20px;
-  background: rgba(17, 24, 39, 0.8);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--ds-border);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(21, 28, 34, 0.08);
   z-index: 10;
   flex-shrink: 0;
-  gap: 16px;
-}
-
-.app-header__right {
-  display: flex;
-  align-items: center;
   gap: 12px;
 }
 
@@ -39,139 +33,369 @@
 }
 
 .app-header__logo {
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, var(--ds-accent), var(--ds-accent-alt));
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #1b242c 0%, #11171d 100%);
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-weight: 700;
-  font-size: 14px;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  color: #22b8cf;
+  box-shadow: 0 6px 14px -6px rgba(17, 23, 29, 0.45);
 }
 
 .app-header__title {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--ds-text-heading);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #151c22;
   letter-spacing: -0.3px;
 }
 
 .app-header__subtitle {
-  font-size: 12px;
-  color: var(--ds-text-muted);
-  font-weight: 400;
+  font-size: 11.5px;
+  color: #4b5a66;
+  font-weight: 500;
 }
 
-.app-header__status {
+.app-header__right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-header__reset {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(21, 28, 34, 0.12);
+  background: #ffffff;
+  color: #151c22;
   font-size: 12px;
-  color: var(--ds-text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10b981;
-  animation: pulse 2s ease-in-out infinite;
+.app-header__reset:hover {
+  background: #edf4f7;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-  50% { opacity: 0.7; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0); }
-}
-
-/* --------- 消息列表区域 --------- */
+/* --------- 消息与工作台滚动区 --------- */
 .app-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 20px 0;
+  padding: 18px 20px;
   scroll-behavior: smooth;
 }
 
-/* --------- 欢迎屏幕 --------- */
+.app-messages__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* --------- Aqua Fintech 欢迎看板 --------- */
 .welcome {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  padding: 40px 20px;
-  text-align: center;
-  animation: fadeIn 0.6s ease;
+  gap: 14px;
+  padding-bottom: 10px;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+.welcome__console {
+  padding: 22px 24px;
 }
 
-.welcome__icon {
-  width: 72px;
-  height: 72px;
-  background: linear-gradient(135deg, var(--ds-accent), var(--ds-accent-alt));
-  border-radius: 20px;
-  display: flex;
+.welcome__console-top {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 18px;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.25);
+}
+
+.welcome__console-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(34, 184, 207, 0.16);
+  color: #4ccad8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
 }
 
 .welcome__title {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--ds-text-heading);
-  margin-bottom: 8px;
-  letter-spacing: -0.5px;
+  margin-top: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
 }
 
 .welcome__desc {
-  font-size: 15px;
-  color: var(--ds-text-secondary);
-  max-width: 420px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
   line-height: 1.6;
-  margin-bottom: 32px;
+  max-width: 480px;
+}
+
+.welcome__cta-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.welcome__demo-btn {
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #18b5c8;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+}
+
+.welcome__demo-btn:hover {
+  background: #22b8cf;
+  transform: translateY(-1px);
+}
+
+.welcome__switch-btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.welcome__switch-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.welcome__subgrid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.welcome__sub-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #151c22;
+}
+
+.welcome__sub-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #8494a1;
+}
+
+/* --------- 冰青指标卡片行 --------- */
+.welcome__metrics {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+}
+
+.welcome__metric-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.welcome__metric-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.welcome__metric-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8494a1;
+}
+
+.welcome__metric-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.welcome__metric-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: #151c22;
+  letter-spacing: -0.4px;
+}
+
+.welcome__spark {
+  margin: 2px 0;
+}
+
+.welcome__ranges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.welcome__range-pill {
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: #f3f7f9;
+  color: #4b5a66;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.welcome__range-pill.is-active {
+  background: #e3f8fb;
+  color: #0f97a8;
+  border-color: #4ccad8;
+  font-weight: 700;
+}
+
+.welcome__mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  flex: 1;
+}
+
+.welcome__mini-box {
+  background: #f5f9fb;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.welcome__mini-box span {
+  font-size: 11px;
+  color: #8494a1;
+  font-weight: 600;
+}
+
+.welcome__mini-box strong {
+  font-size: 14px;
+  color: #151c22;
+  font-weight: 700;
+}
+
+/* --------- 快捷示例问题矩阵 --------- */
+.welcome__examples-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px 0;
+}
+
+.welcome__examples-head h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #151c22;
+}
+
+.welcome__examples-head span {
+  font-size: 12px;
+  color: #8494a1;
 }
 
 .welcome__examples {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  width: 100%;
-  max-width: 520px;
 }
 
 .welcome__example {
-  background: var(--ds-surface-elevated);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-md);
+  background: #ffffff;
+  border: 1px solid rgba(21, 28, 34, 0.07);
+  border-radius: 16px;
   padding: 14px 16px;
-  font-size: 13px;
-  color: var(--ds-text-secondary);
   cursor: pointer;
   text-align: left;
-  transition: all 0.2s;
+  box-shadow: 0 6px 18px -12px rgba(15, 40, 56, 0.14);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, box-shadow 0.2s;
 }
 
 .welcome__example:hover {
-  background: rgba(99, 102, 241, 0.08);
-  border-color: var(--ds-accent);
-  color: var(--ds-text);
+  border-color: #18b5c8;
   transform: translateY(-2px);
-  box-shadow: var(--ds-shadow-md);
+  box-shadow: 0 12px 24px -14px rgba(24, 181, 200, 0.35);
 }
 
-.welcome__example span {
-  display: block;
-  color: var(--ds-text-muted);
-  font-size: 11px;
-  margin-bottom: 4px;
+.welcome__example-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.welcome__example-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #8494a1;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
+}
+
+.welcome__example-text {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #151c22;
+}
+
+@media (max-width: 780px) {
+  .app-header {
+    padding: 10px 14px;
+  }
+  .app-messages {
+    padding: 14px;
+  }
+  .welcome__console {
+    padding: 18px;
+  }
+  .welcome__console-top,
+  .welcome__metrics,
+  .welcome__examples {
+    grid-template-columns: 1fr;
+  }
+  .chat-bubble--user .chat-bubble__content {
+    margin-left: 20px;
+  }
+  .chat-bubble--assistant .chat-bubble__content {
+    margin-right: 12px;
+  }
 }

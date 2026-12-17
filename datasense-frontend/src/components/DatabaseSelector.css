@@ -2,53 +2,75 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  background: rgba(30, 41, 59, 0.8);
-  border-radius: 8px;
-  backdrop-filter: blur(8px);
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(21, 28, 34, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px -4px rgba(15, 40, 56, 0.08);
 }
 
 .database-selector__label {
-  font-size: 13px;
-  color: #94a3b8;
-  font-weight: 500;
+  font-size: 12px;
+  color: #4b5a66;
+  font-weight: 700;
 }
 
 .database-selector__select {
-  padding: 6px 12px;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 6px;
-  color: #e2e8f0;
-  font-size: 13px;
+  padding: 3px 6px;
+  background: #edf4f7;
+  border: 1px solid rgba(21, 28, 34, 0.08);
+  border-radius: 999px;
+  color: #151c22;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
   outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .database-selector__select:hover {
-  border-color: #6366f1;
+  border-color: #18b5c8;
 }
 
 .database-selector__select:focus {
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  border-color: #18b5c8;
+  box-shadow: 0 0 0 3px rgba(24, 181, 200, 0.16);
 }
 
 .database-selector__current {
-  font-size: 12px;
-  color: #64748b;
-  font-style: italic;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f97a8;
+  background: #e3f8fb;
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 .database-selector__loading,
-.database-selector__error,
 .database-selector__empty {
-  font-size: 13px;
-  color: #94a3b8;
-  padding: 4px 8px;
+  font-size: 12px;
+  color: #4b5a66;
+  padding: 2px 4px;
 }
 
 .database-selector__error {
-  color: #ef4444;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e5484d;
+}
+
+.database-selector__demo-btn {
+  border: 0;
+  border-radius: 999px;
+  background: #e3f8fb;
+  color: #0f97a8;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.database-selector__demo-btn:hover {
+  background: #d3f3f7;
 }

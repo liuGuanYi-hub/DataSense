@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
+import { DEMO_DATABASES, DEMO_DEFAULT_DB } from '../services/demoBi'
 import './DatabaseSelector.css'
 
 interface DatabaseSelectorProps {
   selectedDatabase: string | null
   onDatabaseChange: (database: string) => void
+  demoMode?: boolean
+  onEnableDemo?: () => void
 }
 
 interface DatabaseInfo {
@@ -11,59 +14,95 @@ interface DatabaseInfo {
   defaultDatabase: string
 }
 
-export default function DatabaseSelector({ selectedDatabase, onDatabaseChange }: DatabaseSelectorProps) {
+const DEMO_INFO: DatabaseInfo = {
+  databases: DEMO_DATABASES,
+  defaultDatabase: DEMO_DEFAULT_DB,
+}
+
+export default function DatabaseSelector({
+  selectedDatabase,
+  onDatabaseChange,
+  demoMode = false,
+  onEnableDemo,
+}: DatabaseSelectorProps) {
   const [databaseInfo, setDatabaseInfo] = useState<DatabaseInfo | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    if (demoMode) return undefined
+
+    let cancelled = false
+    const startTimer = window.setTimeout(() => {
+      if (!cancelled) setIsLoading(true)
+    }, 0)
+
     fetch('/api/databases')
       .then(res => {
         if (!res.ok) {
-          throw new Error('获取数据库列表失败')
+          throw new Error('后端未连接')
         }
         return res.json()
       })
       .then(data => {
+        if (cancelled) return
         setDatabaseInfo(data)
-        // 默认选中 defaultDatabase
         if (!selectedDatabase && data.defaultDatabase) {
           onDatabaseChange(data.defaultDatabase)
         }
         setError(null)
       })
       .catch(err => {
-        setError(err.message)
+        if (cancelled) return
+        setError(err instanceof Error ? err.message : '后端未连接')
       })
       .finally(() => {
-        setIsLoading(false)
+        window.clearTimeout(startTimer)
+        if (!cancelled) setIsLoading(false)
       })
-  }, [selectedDatabase, onDatabaseChange])
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(startTimer)
+    }
+  }, [demoMode, selectedDatabase, onDatabaseChange])
+
+  const activeInfo = demoMode ? DEMO_INFO : databaseInfo
+  const activeDb = selectedDatabase || (demoMode ? DEMO_DEFAULT_DB : '')
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     onDatabaseChange(e.target.value)
   }
 
-  if (isLoading) {
+  if (!demoMode && isLoading && !activeInfo) {
     return (
       <div className="database-selector">
-        <div className="database-selector__loading">加载中...</div>
+        <div className="database-selector__loading">探测数据源…</div>
       </div>
     )
   }
 
-  if (error) {
+  if (!demoMode && error) {
     return (
-      <div className="database-selector">
-        <div className="database-selector__error">❌ {error}</div>
+      <div className="database-selector database-selector--offline">
+        <span className="database-selector__error">离线待连</span>
+        {onEnableDemo && (
+          <button
+            type="button"
+            className="database-selector__demo-btn"
+            onClick={onEnableDemo}
+          >
+            切演示库
+          </button>
+        )}
       </div>
     )
   }
 
-  if (!databaseInfo || databaseInfo.databases.length === 0) {
+  if (!activeInfo || activeInfo.databases.length === 0) {
     return (
       <div className="database-selector">
-        <div className="database-selector__empty">无可用数据库</div>
+        <div className="database-selector__empty">无可用库</div>
       </div>
     )
   }
@@ -71,23 +110,23 @@ export default function DatabaseSelector({ selectedDatabase, onDatabaseChange }:
   return (
     <div className="database-selector">
       <label className="database-selector__label" htmlFor="database-select">
-        📊 数据库:
+        库:
       </label>
       <select
         id="database-select"
         className="database-selector__select"
-        value={selectedDatabase || ''}
+        value={activeDb}
         onChange={handleChange}
       >
-        {databaseInfo.databases.map(db => (
+        {activeInfo.databases.map(db => (
           <option key={db} value={db}>
             {db}
           </option>
         ))}
       </select>
-      <span className="database-selector__current">
-        {selectedDatabase === databaseInfo.defaultDatabase && ' (默认)'}
-      </span>
+      {activeDb === activeInfo.defaultDatabase && (
+        <span className="database-selector__current">{demoMode ? '演示' : '默认'}</span>
+      )}
     </div>
   )
 }
