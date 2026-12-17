@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * ScreenBench Free Motion: TextReveal (逐字波浪揭示)
@@ -83,6 +83,24 @@ export function AiThoughtPill({
   )
 }
 
+function fallbackCopyText(value: string) {
+  const textarea = document.createElement('textarea')
+  textarea.value = value
+  textarea.setAttribute('readonly', '')
+  textarea.style.position = 'fixed'
+  textarea.style.top = '-9999px'
+  textarea.style.opacity = '0'
+  document.body.appendChild(textarea)
+  textarea.select()
+  try {
+    document.execCommand('copy')
+  } catch {
+    // Ignore when execCommand is unavailable
+  } finally {
+    document.body.removeChild(textarea)
+  }
+}
+
 /**
  * ScreenBench Free Motion: CopyButton (一键复制弹性按钮)
  */
@@ -96,16 +114,45 @@ export function CopyButton({
   okLabel?: string
 }) {
   const [copied, setCopied] = useState(false)
+  const resetTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current)
+      }
+    }
+  }, [])
 
   async function handleCopy() {
     if (copied || !text) return
+
+    let copiedByClipboardApi = false
     try {
-      await navigator.clipboard?.writeText(text)
+      if (navigator.clipboard?.writeText) {
+        await Promise.race([
+          navigator.clipboard.writeText(text).then(() => {
+            copiedByClipboardApi = true
+          }),
+          new Promise<void>(resolve => window.setTimeout(resolve, 120)),
+        ])
+      }
     } catch {
-      // Fallback for restricted clipboard contexts
+      // Fallback below for restricted clipboard contexts
     }
+
+    if (!copiedByClipboardApi) {
+      fallbackCopyText(text)
+    }
+
     setCopied(true)
-    window.setTimeout(() => setCopied(false), 1450)
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current)
+    }
+    resetTimerRef.current = window.setTimeout(() => {
+      setCopied(false)
+      resetTimerRef.current = null
+    }, 1800)
   }
 
   return (

@@ -57,10 +57,11 @@ npm run dev
 
 ## 🖼️ 界面预览
 
-<img width="1206" height="1190" alt="42d58480f4f605523bba2943034001bf" src="https://github.com/user-attachments/assets/2167647c-9e41-461f-bb63-23848eb95035" />
-<img width="1339" height="1115" alt="1444029c29f4fd97c51f25c62b1ec716" src="https://github.com/user-attachments/assets/19b7cf52-7aaa-4f11-8f77-178938368d93" />
+> 采用 **Aqua Fintech（冰青数据）** 视觉重塑，支持离线本地演示双库、只读 SQL 生成与 ECharts 多图表联动。
 
-原文预留的待补充截图建议：聊天界面截图、生成的图表显示效果、后台 SQL 拦截的日志输出。
+| 冰青数据工作台概览 | SQL 拷贝反馈与折线趋势图 | SaaS 演示库只读表结构 |
+| :---: | :---: | :---: |
+| ![DataSense 工作台概览](docs/screenshots/aqua-dashboard.png) | ![DataSense SQL 与折线图](docs/screenshots/nl2sql-line-chart.png) | ![DataSense 只读数据表](docs/screenshots/nl2sql-data-table.png) |
 
 ---
 
@@ -72,7 +73,9 @@ DataSense/
 │   └── src/main/java/...    # controller / service / model / util
 ├── datasense-frontend/      # 前端（React + Vite + TypeScript + ECharts）
 │   └── src/                 # components / services / types / __tests__
-├── docs/architecture/       # 动态系统架构图
+├── docs/
+│   ├── architecture/        # 动态系统架构图
+│   └── screenshots/         # 界面预览截图
 ├── DataSense_Roadmap.md     # 项目路线图
 └── README.md
 ```

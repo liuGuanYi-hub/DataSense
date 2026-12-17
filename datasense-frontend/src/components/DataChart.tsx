@@ -121,7 +121,7 @@ export default function DataChart({ chartType, data }: DataChartProps) {
     <div className="data-chart" data-testid="data-chart">
       <ReactECharts
         option={option}
-        style={{ height: '270px', width: '100%' }}
+        style={{ height: '240px', width: '100%' }}
         opts={{ renderer: 'canvas' }}
       />
     </div>
